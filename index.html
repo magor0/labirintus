@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labirintus</title>
+    <style>
+        body { background-color: darkslategrey; }
+        #palya {
+            width: 992px; height: 672px; margin: 0px auto;
+            background-color: white;
+            border: 5px solid lightgray;
+            padding: 10px; font-size: 0pt;
+        }
+    </style>
+    <script>
+        function start() {
+            let html = "";
+            for (let sor = 0; sor < 21; sor++) {
+                for (let osz = 0; osz < 31; osz++) {
+                    html += `<img src="icons/wall.png">`;
+                }
+            }
+            document.getElementById("palya").innerHTML = html;
+        }
+    </script>
+</head>
+<body onload="start();">
+    
+    <div id="palya"></div>
+
+</body>
+</html>
