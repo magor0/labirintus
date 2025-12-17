@@ -14,6 +14,10 @@
         }
     </style>
     <script>
+        let es = 0, eo = 1;
+        let ks = 0, ko = 0;
+        let as = 0, ao = 30;
+
         function start() {
             let html = "";
             for (let sor = 0; sor < 21; sor++) {
@@ -57,6 +61,15 @@
                     }
                 }
             }
+            while (getKep(es, eo) == "wall") es = Math.floor(Math.random() * 19) + 1;
+            setKep(es, eo, "man");
+            while (getKep(ks, ko) == "wall") {
+                ks = Math.floor(Math.random() * 19) + 1;
+                ko = Math.floor(Math.random() * 29) + 1;
+            }
+            setKep(ks, ko, "key");
+            while(getKep(as, ao - 1) == "wall") as = Math.floor(Math.random() * 19) + 1;
+            setKep(as, ao, "door");
         }
         function setKep(sor, osz, kep) {
             document.getElementById(`${sor}x${osz}`).src = `icons/${kep}.png`;
