@@ -1,0 +1,43 @@
+ 
+ 1. Hozzunk létre egy "labirintus" repót a Github oldalán,
+    amit klónozzunk a gépünkre, majd a H:\Feladat\labirintus.zip
+    fájlból másoljuk az ikonokat a létrejött mappába!
+  ! Commitoljuk a fájlokat "Ikonok" megjegyzéssel!
+
+ 2. Hozzuk létre a mappában az index.html fájlt!
+    A weboldal legyen magyar nyelvű, utf-8 kódolású, címsora "Labirintus",
+    háttere darkslategrey színű, tartalma középre igazított!
+    - A játékterület háttere fehér, 5 pontos világosszürke kerettel,
+      rajta 21 sorban és 31 oszlopban 32x32 képpontos ikonok találhatók!
+      Az ikonok körben 10 pixel távolságra vannak a játékterület keretétől!
+      Induláskor a játékterület minden ikonja legyen a wall.png!
+  ! Commitoljuk a fájlokat "Kezdet" megjegyzéssel!
+    
+ 3. Az indulás végén generáljunk egy labirintust:
+    * A labirintus mind a négy oldalán legyen körbe fal!
+    * Véletlenszerűen válasszunk egy páros (2, 4, ... 18) sort,
+      és véletlenszerűen balra, vagy jobbra húzzunk végig falat!
+    * Véletlenszerűen válasszunk egy páros (2, 4, ... 28) oszlopot,
+      és véletlenszerűen felfelé, vagy lefelé húzzunk végig falat!
+    * Falhúzásnál CSAK akkor tegyünk le falat,
+      HA az adott irányba következő mező üres!
+  ! Commitoljuk a fájlokat "Labirintus" megjegyzéssel!
+  
+ 4. Helyezzünk el a labirintusban:
+    * Egy embert, az első oszlop egy nem fal sorában!
+    * Egy kulcsot, egy nem fal véletlen sor/oszlopban!
+    * Egy bezárt ajtót, a jobbszélső fal egy véletlen sorában!
+  ! Commitoljuk a fájlokat "Random" megjegyzéssel!
+
+ 5. Kapcsoljunk az oldalhoz egy billentyűfigyelőt (onkeypress):
+    * Kérdezzük le a lenyomott billentyű karakterét (event.key)!
+    * A szokásos WSAD gombokkal lehessen mozgatni az embert,
+      DE csak az üres/kulcs/nyitottajtó mezőkön!
+    * Ha mozgás közben a kulcs ikonra lépünk, akkor nyíljon ki az ajtó!
+    * Ha a nyitott ajtóba lépünk, akkor generálódjon egy újabb labirintus!
+  ! Commitoljuk a fájlokat "Mozog" megjegyzéssel!
+
+ 6. Az elkészült oldalt töltsük fel a Github oldalára,
+    majd rendeljünk hozzá github.io domain alatti webcímet!
+    Az így létrejött oldal linkjét vegyük fel
+    a saját github.io oldalunkra!
