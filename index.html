@@ -18,10 +18,52 @@
             let html = "";
             for (let sor = 0; sor < 21; sor++) {
                 for (let osz = 0; osz < 31; osz++) {
-                    html += `<img src="icons/wall.png">`;
+                    html += `<img id="${sor}x${osz}" src="icons/null.png">`;
                 }
             }
             document.getElementById("palya").innerHTML = html;
+            for (let osz = 0; osz < 31; osz++) { setKep(0, osz, "wall"); setKep(20, osz, "wall"); }
+            for (let sor = 0; sor < 21; sor++) { setKep(sor, 0, "wall"); setKep(sor, 30, "wall"); }
+            let falak = [];
+            for (let osz = 2; osz <=28; osz += 2) {
+                falak.push({ dir: Math.floor(Math.random() * 2), pos: osz});
+            }
+            for (let sor = 2; sor <= 18; sor += 2) {
+                falak.push({ dir: Math.floor(Math.random() * 2) + 2, pos: sor});
+            }
+            for (let i = 0; i < falak.length; i++) {
+                let v = Math.floor(Math.random()*falak.length);
+                let csere = falak[i]; falak[i] = falak[v]; falak[v] = csere;
+            }
+            for (let i = 0; i < falak.length; i++) {
+                if (falak[i].dir == 0) {
+                    for (sor = 1; sor <= 19; sor++) {
+                        if (getKep(sor + 1, falak[i].pos) != "wall") setKep(sor, falak[i].pos, "wall");
+                    }
+                }
+                else if (falak[i].dir == 1) {
+                    for (sor = 19; sor >= 1; sor--) {
+                        if (getKep(sor - 1, falak[i].pos) != "wall") setKep(sor, falak[i].pos, "wall");
+                    }
+                }
+                else if (falak[i].dir == 2) {
+                    for (osz = 1; osz <= 29; osz++) {
+                        if (getKep(falak[i].pos, osz + 1) != "wall") setKep(falak[i].pos, osz, "wall");
+                    }
+                }
+                else if (falak[i].dir == 3) {
+                    for (osz = 29; osz >= 1; osz--) {
+                        if (getKep(falak[i].pos, osz - 1) != "wall") setKep(falak[i].pos, osz, "wall");
+                    }
+                }
+            }
+        }
+        function setKep(sor, osz, kep) {
+            document.getElementById(`${sor}x${osz}`).src = `icons/${kep}.png`;
+        }
+        function getKep(sor, osz) {
+            let kep = document.getElementById(`${sor}x${osz}`).getAttribute("src");
+            return kep.split("/")[1].split(".")[0]; // "icons/valami.png" -> "valami"
         }
     </script>
 </head>
