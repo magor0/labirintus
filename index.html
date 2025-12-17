@@ -61,14 +61,14 @@
                     }
                 }
             }
-            while (getKep(es, eo) == "wall") es = Math.floor(Math.random() * 19) + 1;
+            es = 0, eo = 1; while (getKep(es, eo) == "wall") es = Math.floor(Math.random() * 19) + 1;
             setKep(es, eo, "man");
-            while (getKep(ks, ko) == "wall") {
+            ks = 0, ko = 0; while (getKep(ks, ko) == "wall") {
                 ks = Math.floor(Math.random() * 19) + 1;
                 ko = Math.floor(Math.random() * 29) + 1;
             }
             setKep(ks, ko, "key");
-            while(getKep(as, ao - 1) == "wall") as = Math.floor(Math.random() * 19) + 1;
+            as = 0, ao = 30; while(getKep(as, ao - 1) == "wall") as = Math.floor(Math.random() * 19) + 1;
             setKep(as, ao, "door");
         }
         function setKep(sor, osz, kep) {
@@ -78,9 +78,20 @@
             let kep = document.getElementById(`${sor}x${osz}`).getAttribute("src");
             return kep.split("/")[1].split(".")[0]; // "icons/valami.png" -> "valami"
         }
+        function mozgat() {
+            let g = event.key;
+            setKep(es, eo, "null");
+            if (g == 'w' && getKep(es - 1, eo) != "wall" && getKep(es - 1, eo) != "door") es--;
+            if (g == 's' && getKep(es + 1, eo) != "wall" && getKep(es + 1, eo) != "door") es++;
+            if (g == 'a' && getKep(es, eo - 1) != "wall" && getKep(es, eo - 1) != "door") eo--;
+            if (g == 'd' && getKep(es, eo + 1) != "wall" && getKep(es, eo + 1) != "door") eo++;
+            setKep(es, eo, "man");
+            if (es == ks && eo == ko) setKep(as, ao, "exit");
+            if (es == as && eo == ao) start();
+        }
     </script>
 </head>
-<body onload="start();">
+<body onload="start();" onkeypress="mozgat();">
     
     <div id="palya"></div>
 
